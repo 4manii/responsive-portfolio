@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Faith Akinyi | Computer Science Undergraduate &amp; Web Developer</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --accent: #0f766e;
+      --accent-soft: #ccfbf1;
+      --border: #e2e8f0;
+      --shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .container { width: min(1040px, 92%); margin: 0 auto; }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.9rem 0;
+    }
+    .brand { font-weight: 700; font-size: 1.15rem; color: var(--text); }
+    .nav-toggle {
+      display: none;
+      background: none;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 0.35rem 0.65rem;
+      font-size: 1rem;
+      cursor: pointer;
+      color: var(--text);
+    }
+    nav ul {
+      display: flex;
+      list-style: none;
+      gap: 1.25rem;
+    }
+    nav a { color: var(--muted); font-weight: 500; font-size: 0.95rem; }
+    nav a:hover { color: var(--accent); text-decoration: none; }
+    .hero {
+      padding: 4rem 0 3rem;
+      display: grid;
+      gap: 1.25rem;
+    }
+    .badge {
+      display: inline-block;
+      width: fit-content;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 600;
+      font-size: 0.85rem;
+      padding: 0.3rem 0.75rem;
+      border-radius: 999px;
+    }
+    h1 { font-size: clamp(2rem, 4vw, 2.8rem); line-height: 1.2; }
+    .subtitle { font-size: 1.1rem; color: var(--muted); max-width: 68ch; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 0.85rem; margin-top: 0.5rem; }
+    .btn {
+      display: inline-block;
+      padding: 0.65rem 1.2rem;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+    .btn-primary { background: var(--accent); color: #ffffff; }
+    .btn-primary:hover { opacity: 0.92; text-decoration: none; }
+    .btn-outline { border: 1px solid var(--border); background: var(--surface); color: var(--text); }
+    .btn-outline:hover { border-color: var(--accent); text-decoration: none; }
+    section { padding: 2.5rem 0; }
+    h2 {
+      font-size: 1.5rem;
+      margin-bottom: 1.2rem;
+      padding-bottom: 0.45rem;
+      border-bottom: 2px solid var(--accent-soft);
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.25rem;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.35rem;
+      box-shadow: var(--shadow);
+    }
+    .card h3 { font-size: 1.1rem; margin-bottom: 0.35rem; }
+    .meta { font-size: 0.88rem; color: var(--accent); font-weight: 600; margin-bottom: 0.6rem; }
+    .tags { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.6rem; }
+    .tag {
+      background: #f1f5f9;
+      color: var(--text);
+      padding: 0.3rem 0.7rem;
+      border-radius: 6px;
+      font-size: 0.86rem;
+      font-weight: 500;
+    }
+    .contact-list { display: flex; flex-wrap: wrap; gap: 1rem; list-style: none; }
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 1.75rem 0;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.9rem;
+      margin-top: 2rem;
+    }
+    @media (max-width: 680px) {
+      .nav-toggle { display: inline-block; }
+      nav {
+        display: none;
+        width: 100%;
+        padding-top: 0.75rem;
+      }
+      nav.open { display: block; }
+      .nav-bar { flex-wrap: wrap; }
+      nav ul { flex-direction: column; gap: 0.75rem; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav-bar">
+      <a href="#top" class="brand">Faith Akinyi</a>
+      <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-label="Toggle navigation">Menu</button>
+      <nav id="mainNav">
+        <ul>
+          <li><a href="#summary">Summary</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#experience">Experience</a></li>
+          <li><a href="#education">Education</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top" class="container">
+    <section class="hero" id="summary">
+      <span class="badge">Nairobi, Kenya · Open to Remote Roles</span>
+      <h1>Faith Akinyi</h1>
+      <p class="subtitle">
+        Computer Science Undergraduate at the Catholic University of Eastern Africa (CUEA) and ICDL Certified
+        professional passionate about web development, software engineering, and technology-driven operations.
+      </p>
+      <div class="hero-actions">
+        <a href="mailto:omolloimani@gmail.com" class="btn btn-primary">Email Me</a>
+        <a href="https://www.linkedin.com/in/imani-omollo-b61220315/" target="_blank" rel="noopener" class="btn btn-outline">LinkedIn</a>
+        <a href="https://github.com/4manii" target="_blank" rel="noopener" class="btn btn-outline">GitHub</a>
+      </div>
+    </section>
+
+    <section id="skills">
+      <h2>Skills &amp; Tools</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>Programming &amp; Web Development</h3>
+          <div class="tags">
+            <span class="tag">HTML5</span>
+            <span class="tag">CSS3</span>
+            <span class="tag">JavaScript</span>
+            <span class="tag">Python</span>
+            <span class="tag">Java</span>
+            <span class="tag">SQL</span>
+          </div>
+        </div>
+        <div class="card">
+          <h3>Productivity &amp; Operations</h3>
+          <div class="tags">
+            <span class="tag">Microsoft Office</span>
+            <span class="tag">Google Workspace</span>
+            <span class="tag">IT Operations Support</span>
+            <span class="tag">Social Media Management</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="experience">
+      <h2>Experience</h2>
+      <div class="grid">
+        <article class="card">
+          <h3>Industrial Attachment — IT &amp; Operations Support</h3>
+          <p class="meta">Micna Solutions (collaborating with KeNHA)</p>
+          <p>
+            Supported IT infrastructure, technical troubleshooting, and operational workflows in collaboration with the
+            Kenya National Highways Authority (KeNHA).
+          </p>
+        </article>
+        <article class="card">
+          <h3>Social Media Manager</h3>
+          <p class="meta">Dearcraftz</p>
+          <p>
+            Planned and published engaging digital content, managed online brand presence, and tracked audience
+            engagement across social platforms.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <section id="education">
+      <h2>Education &amp; Certification</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>B.Sc. in Computer Science</h3>
+          <p class="meta">Catholic University of Eastern Africa (CUEA) · 2024–2028</p>
+          <p>Undergraduate coursework in programming, databases, software design, and systems architecture.</p>
+        </div>
+        <div class="card">
+          <h3>ICDL Certified</h3>
+          <p class="meta">International Computer Driving Licence · 2024</p>
+          <p>Certified proficiency in core digital literacy, office productivity, and collaborative computing tools.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <h2>Contact</h2>
+      <div class="card">
+        <p style="margin-bottom: 0.75rem;">
+          Interested in collaborating or discussing remote opportunities? Feel free to reach out:
+        </p>
+        <ul class="contact-list">
+          <li><strong>Email:</strong> <a href="mailto:omolloimani@gmail.com">omolloimani@gmail.com</a></li>
+          <li><strong>LinkedIn:</strong> <a href="https://www.linkedin.com/in/imani-omollo-b61220315/" target="_blank" rel="noopener">linkedin.com/in/imani-omollo-b61220315</a></li>
+          <li><strong>GitHub:</strong> <a href="https://github.com/4manii" target="_blank" rel="noopener">github.com/4manii</a></li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>&copy; <span id="year">2026</span> Faith Akinyi. Built with HTML5, CSS3 &amp; JavaScript.</p>
+    </div>
+  </footer>
+
+  <script>
+    const navToggle = document.getElementById('navToggle');
+    const mainNav = document.getElementById('mainNav');
+    navToggle.addEventListener('click', () => {
+      const expanded = navToggle.getAttribute('aria-expanded') === 'true';
+      navToggle.setAttribute('aria-expanded', String(!expanded));
+      mainNav.classList.toggle('open');
+    });
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
